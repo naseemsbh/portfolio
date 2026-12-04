@@ -1,5 +1,7 @@
 # Naseem Sabah A P — DevOps & Application Delivery Portfolio
 
+**Live Demo:** https://devops-portfolio-rm6d.onrender.com/
+
 A production-structured portfolio web application and **Application Delivery** deliverable for **Naseem Sabah A P**, showcasing **Expense Tracker Pro** (`https://github.com/naseemsbh/expense-tracker`) alongside DevOps infrastructure projects, observability hooks, containerization, Kubernetes manifests, and GitHub Actions CI/CD.
 
 ## Project Structure

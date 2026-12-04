@@ -11,6 +11,7 @@ const portfolioData = {
     phone: '+91 9207927343',
     github: 'https://github.com/naseemsbh',
     linkedin: 'https://linkedin.com/in/naseem-sabah-ap',
+    liveUrl: 'https://devops-portfolio-rm6d.onrender.com/',
     resumeUrl: '/Naseem_DevOps.pdf',
     availability: 'Open to DevOps Trainee & Cloud Operations roles',
   },

@@ -258,6 +258,11 @@ async function refreshTelemetry() {
 }
 
 async function init() {
+  const terminalTitle = document.getElementById('terminal-title');
+  if (terminalTitle && window.location.host) {
+    terminalTitle.textContent = `live-delivery-probe · ${window.location.host}`;
+  }
+
   try {
     const data = await fetchJson('/api/portfolio');
     document.getElementById('availability-text').textContent = data.profile.availability;
