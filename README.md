@@ -1,6 +1,6 @@
 # Naseem Sabah A P — Application Developer Portfolio
 
-**Live Demo:** https://devops-portfolio-rm6d.onrender.com/
+**Live Demo:** https://naseem-portfolio.onrender.com/
 
 Portfolio web application for **Naseem Sabah A P** (Application Developer), showcasing **Expense Tracker Pro** (`https://github.com/naseemsbh/expense-tracker`), full-stack web projects, technical skills, internship experience, and education.
 

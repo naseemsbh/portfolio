@@ -10,7 +10,7 @@ const portfolioData = {
     email: 'naseemsabah808@gmail.com',
     github: 'https://github.com/naseemsbh',
     linkedin: 'https://linkedin.com/in/naseem-sabah-ap',
-    liveUrl: 'https://devops-portfolio-rm6d.onrender.com/',
+    liveUrl: 'https://naseem-portfolio.onrender.com/',
     resumeUrl: '/Naseem_DevOps.pdf',
     availability: 'Open to Application Developer & Software Engineer roles',
   },
