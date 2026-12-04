@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Naseem Sabah A P · DevOps &amp; Application Delivery Portfolio</title>
+  <meta name="description" content="Application Delivery and DevOps Portfolio for Naseem Sabah A P featuring Expense Tracker Pro, Kubernetes, Docker, Nginx, Prometheus, and CI/CD." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand">
+        <span class="brand-mark">&gt;_</span>
+        <span>naseem.devops</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#expense-tracker">Expense Tracker</a>
+        <a href="#delivery">Delivery Stack</a>
+        <a href="#projects">DevOps Projects</a>
+        <a href="#skills">Skills</a>
+        <a href="#experience">Experience</a>
+      </nav>
+
+      <div class="header-actions">
+        <button id="health-pill" class="health-pill" type="button" title="Click to refresh live /health &amp; /metrics telemetry">
+          <span class="pulse-dot" aria-hidden="true"></span>
+          <span id="health-pill-text">Probing /health...</span>
+        </button>
+        <a href="/Naseem_DevOps.pdf" class="btn btn-sm btn-outline" target="_blank" rel="noopener noreferrer">Resume PDF</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero container">
+      <div class="hero-copy">
+        <div class="eyebrow">
+          <span class="tag-dot"></span>
+          <span id="availability-text">Open to DevOps Trainee &amp; Cloud Operations roles</span>
+        </div>
+        <h1 id="hero-name">Naseem Sabah A P</h1>
+        <p class="hero-role" id="hero-role">DevOps Trainee &amp; Application Delivery Engineer</p>
+        <p class="hero-summary" id="hero-summary">
+          B.Tech Information Technology (2026) graduate building reliable containerized deployments, CI/CD workflows, observability stacks, and full-stack applications.
+        </p>
+
+        <div class="hero-cta">
+          <a href="#expense-tracker" class="btn btn-primary">Explore Expense Tracker Pro</a>
+          <a href="#delivery" class="btn btn-secondary">Inspect Delivery Pipeline</a>
+          <a href="https://github.com/naseemsbh" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">GitHub</a>
+          <a href="https://linkedin.com/in/naseem-sabah-ap" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">LinkedIn</a>
+        </div>
+
+        <div class="hero-meta">
+          <span>📍 Palakkad, Kerala</span>
+          <span>✉️ <a href="mailto:naseemsabah808@gmail.com">naseemsabah808@gmail.com</a></span>
+          <span>📞 +91 9207927343</span>
+        </div>
+      </div>
+
+      <aside class="terminal-card" aria-label="Live application delivery telemetry">
+        <div class="terminal-bar">
+          <div class="terminal-dots">
+            <span></span><span></span><span></span>
+          </div>
+          <span class="terminal-title">live-delivery-probe · localhost:3000</span>
+          <button id="refresh-telemetry" class="terminal-refresh" type="button">↻ Refresh</button>
+        </div>
+        <div class="terminal-body">
+          <div class="cmd-line"><span class="prompt">$</span> curl -s /health | jq</div>
+          <pre id="telemetry-health" class="cmd-output">Loading runtime health...</pre>
+          <div class="cmd-line"><span class="prompt">$</span> curl -s /metrics | head -n 6</div>
+          <pre id="telemetry-metrics" class="cmd-output">Loading Prometheus metrics...</pre>
+        </div>
+      </aside>
+    </section>
+
+    <!-- Featured Project: Expense Tracker Pro -->
+    <section id="expense-tracker" class="section container">
+      <div class="section-head">
+        <div>
+          <span class="section-kicker">Featured Application Showcase</span>
+          <h2>Expense Tracker Pro</h2>
+          <p class="section-sub">
+            Cross-platform Flutter &amp; Firebase personal finance platform engineered with a 6-module feature architecture, MPIN security gates, real-time Firestore sync, and Savings Pots.
+          </p>
+        </div>
+        <a href="https://github.com/naseemsbh/expense-tracker" target="_blank" rel="noopener noreferrer" class="btn btn-gold">
+          View Repository ↗
+        </a>
+      </div>
+
+      <div class="featured-grid">
+        <div class="featured-overview card">
+          <div class="stack-row" id="featured-stack"></div>
+          <p id="featured-desc" class="lead-text"></p>
+          <ul id="featured-highlights" class="check-list"></ul>
+
+          <div class="arch-explorer">
+            <div class="arch-header">
+              <h3>Feature-First Architecture Explorer</h3>
+              <span class="mono-badge">lib/features/</span>
+            </div>
+            <div id="module-tabs" class="module-tabs" role="tablist" aria-label="Expense Tracker feature modules"></div>
+            <div id="module-panel" class="module-panel" role="tabpanel"></div>
+          </div>
+        </div>
+
+        <!-- Mobile App Theme Preview Inspired by Expense Tracker Pro (#000000 + #FFD700) -->
+        <aside class="phone-frame" aria-label="Expense Tracker Pro UI summary card">
+          <div class="phone-notch"></div>
+          <div class="phone-screen">
+            <div class="phone-top">
+              <span class="phone-app">Expense Tracker Pro</span>
+              <span class="phone-badge">Material 3 · Dark</span>
+            </div>
+
+            <div class="balance-card">
+              <span class="balance-label">Unified Accounts Balance</span>
+              <div class="balance-amount">Firebase Sync Active</div>
+              <div class="balance-meta">
+                <span>MPIN Protected</span>
+                <span>•</span>
+                <span>Multi-Account</span>
+              </div>
+            </div>
+
+            <div class="phone-actions">
+              <div class="phone-action">
+                <span class="action-icon">↑</span>
+                <span>Pay Anyone</span>
+              </div>
+              <div class="phone-action">
+                <span class="action-icon">⇄</span>
+                <span>Self Transfer</span>
+              </div>
+              <div class="phone-action">
+                <span class="action-icon">＋</span>
+                <span>Add Expense</span>
+              </div>
+              <div class="phone-action">
+                <span class="action-icon">◎</span>
+                <span>Savings Pots</span>
+              </div>
+            </div>
+
+            <div class="phone-feed">
+              <div class="feed-title">Core Data Pipeline</div>
+              <div class="feed-item">
+                <span>Firebase Auth</span>
+                <code>users/{uid}</code>
+              </div>
+              <div class="feed-item">
+                <span>Bank Accounts</span>
+                <code>users/{uid}/accounts</code>
+              </div>
+              <div class="feed-item">
+                <span>Transactions</span>
+                <code>expense / income / p2p</code>
+              </div>
+              <div class="feed-item">
+                <span>Savings Pots</span>
+                <code>goal · transfer · close</code>
+              </div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Application Delivery Stack -->
+    <section id="delivery" class="section container">
+      <div class="section-head">
+        <div>
+          <span class="section-kicker">Application Delivery Architecture</span>
+          <h2>How This Portfolio Ships to Production</h2>
+          <p class="section-sub">
+            Built not only as a showcase, but as a complete deliverable package with automated tests, hardened Docker containerization, Nginx reverse proxy, Prometheus/Grafana observability, Kubernetes manifests, and GitHub Actions CI/CD.
+          </p>
+        </div>
+      </div>
+
+      <div id="pipeline-grid" class="pipeline-grid"></div>
+
+      <div class="endpoints-bar card">
+        <span class="endpoints-label">Live Delivery Endpoints:</span>
+        <div class="endpoints-links">
+          <a href="/health" target="_blank" rel="noopener noreferrer">GET /health</a>
+          <a href="/ready" target="_blank" rel="noopener noreferrer">GET /ready</a>
+          <a href="/metrics" target="_blank" rel="noopener noreferrer">GET /metrics</a>
+          <a href="/api/portfolio" target="_blank" rel="noopener noreferrer">GET /api/portfolio</a>
+          <a href="/Naseem_DevOps.pdf" target="_blank" rel="noopener noreferrer">GET /Naseem_DevOps.pdf</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- DevOps Projects -->
+    <section id="projects" class="section container">
+      <div class="section-head">
+        <div>
+          <span class="section-kicker">Infrastructure &amp; Automation</span>
+          <h2>DevOps &amp; Systems Projects</h2>
+          <p class="section-sub">Hands-on container orchestration, Linux observability, and Nginx web delivery labs.</p>
+        </div>
+      </div>
+      <div id="devops-projects-grid" class="projects-grid"></div>
+    </section>
+
+    <!-- Technical Skills -->
+    <section id="skills" class="section container">
+      <div class="section-head">
+        <div>
+          <span class="section-kicker">Capabilities</span>
+          <h2>Technical Skills Matrix</h2>
+        </div>
+      </div>
+      <div id="skills-grid" class="skills-grid"></div>
+    </section>
+
+    <!-- Experience, Training & Education -->
+    <section id="experience" class="section container">
+      <div class="section-head">
+        <div>
+          <span class="section-kicker">Background</span>
+          <h2>Training, Experience &amp; Education</h2>
+        </div>
+      </div>
+      <div class="timeline-columns">
+        <div>
+          <h3 class="column-title">Training &amp; Experience</h3>
+          <div id="experience-list" class="stack-cards"></div>
+        </div>
+        <div>
+          <h3 class="column-title">Education &amp; Certifications</h3>
+          <div id="education-list" class="stack-cards"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>Naseem Sabah A P</strong> · DevOps &amp; Application Delivery Portfolio
+      </div>
+      <div class="footer-links">
+        <a href="mailto:naseemsabah808@gmail.com">naseemsabah808@gmail.com</a>
+        <a href="https://github.com/naseemsbh/expense-tracker" target="_blank" rel="noopener noreferrer">Expense Tracker Repo</a>
+        <a href="/Naseem_DevOps.pdf" target="_blank" rel="noopener noreferrer">Resume PDF</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/app.js" defer></script>
+</body>
+</html>

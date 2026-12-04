@@ -1,0 +1,9 @@
+node_modules
+.git
+.github
+k8s
+monitoring
+nginx
+tests
+*.log
+.DS_Store

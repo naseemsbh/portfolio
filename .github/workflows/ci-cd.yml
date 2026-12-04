@@ -1,0 +1,42 @@
+name: Application Delivery CI/CD
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test-and-verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Run integration tests
+        run: npm test
+
+  docker-build-and-smoke:
+    runs-on: ubuntu-latest
+    needs: test-and-verify
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Build Docker image
+        run: docker build -t naseem-devops-portfolio:${{ github.sha }} .
+
+      - name: Smoke test containerized endpoints
+        run: |
+          docker run -d --name portfolio-smoke -p 3000:3000 naseem-devops-portfolio:${{ github.sha }}
+          trap 'docker rm -f portfolio-smoke || true' EXIT
+          sleep 3
+          curl -fsS http://127.0.0.1:3000/health
+          curl -fsS http://127.0.0.1:3000/ready
+          curl -fsS http://127.0.0.1:3000/metrics | grep -q portfolio_http_requests_total
+          curl -fsS http://127.0.0.1:3000/api/portfolio | grep -q "expense-tracker"

@@ -1,0 +1,25 @@
+{
+  "name": "naseem-devops-portfolio",
+  "version": "1.0.0",
+  "description": "Application Delivery & DevOps Portfolio for Naseem Sabah A P, featuring Expense Tracker Pro and containerized CI/CD delivery artifacts.",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "test": "node --test tests/*.test.js"
+  },
+  "keywords": [
+    "devops",
+    "portfolio",
+    "application-delivery",
+    "docker",
+    "kubernetes",
+    "prometheus",
+    "expense-tracker"
+  ],
+  "author": "Naseem Sabah A P",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}
