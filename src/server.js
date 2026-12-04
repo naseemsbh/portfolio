@@ -100,7 +100,7 @@ function createAppServer() {
       recordRequest('/health');
       sendJson(res, 200, {
         status: 'healthy',
-        service: 'naseem-devops-portfolio',
+        service: 'portfolio',
         version: APP_VERSION,
         environment: APP_ENV,
         hostname: os.hostname(),

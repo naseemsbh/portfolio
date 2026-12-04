@@ -56,7 +56,7 @@ docker compose up --build -d
 ## Deploy to Kubernetes (Minikube)
 
 ```bash
-docker build -t naseemsbh/naseem-devops-portfolio:1.0.0 .
+docker build -t naseemsbh/portfolio:1.0.0 .
 kubectl apply -f k8s/namespace.yaml
 kubectl apply -f k8s/
 kubectl get pods -n portfolio

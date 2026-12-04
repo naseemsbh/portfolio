@@ -29,11 +29,11 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Build Docker image
-        run: docker build -t naseem-devops-portfolio:${{ github.sha }} .
+        run: docker build -t portfolio:${{ github.sha }} .
 
       - name: Smoke test containerized endpoints
         run: |
-          docker run -d --name portfolio-smoke -p 3000:3000 naseem-devops-portfolio:${{ github.sha }}
+          docker run -d --name portfolio-smoke -p 3000:3000 portfolio:${{ github.sha }}
           trap 'docker rm -f portfolio-smoke || true' EXIT
           sleep 3
           curl -fsS http://127.0.0.1:3000/health

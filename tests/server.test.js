@@ -36,7 +36,7 @@ describe('Portfolio Application Delivery Server', () => {
       const json = await res.json();
       assert.equal(res.status, 200);
       assert.equal(json.status, 'healthy');
-      assert.equal(json.service, 'naseem-devops-portfolio');
+      assert.equal(json.service, 'portfolio');
     }
   });
 

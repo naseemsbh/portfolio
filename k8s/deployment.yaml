@@ -24,7 +24,7 @@ spec:
         runAsUser: 1000
       containers:
         - name: portfolio
-          image: naseemsbh/naseem-devops-portfolio:1.0.0
+          image: naseemsbh/portfolio:1.0.0
           imagePullPolicy: IfNotPresent
           ports:
             - containerPort: 3000

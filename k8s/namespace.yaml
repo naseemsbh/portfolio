@@ -3,4 +3,4 @@ kind: Namespace
 metadata:
   name: portfolio
   labels:
-    app.kubernetes.io/part-of: naseem-devops-portfolio
+    app.kubernetes.io/part-of: portfolio
