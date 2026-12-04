@@ -63,13 +63,25 @@ describe('Portfolio Application Delivery Server', () => {
     const data = await res.json();
     assert.equal(res.status, 200);
     assert.equal(data.profile.name, 'Naseem Sabah A P');
+    assert.equal(data.profile.role, 'Application Developer');
+    assert.equal(data.profile.phone, undefined);
     assert.equal(data.featuredProject.id, 'expense-tracker');
     assert.equal(
       data.featuredProject.repoUrl,
       'https://github.com/naseemsbh/expense-tracker'
     );
     assert.equal(data.featuredProject.architecture.modules.length, 6);
-    assert.ok(Array.isArray(data.devopsProjects) && data.devopsProjects.length >= 3);
+    assert.ok(Array.isArray(data.highlights) && data.highlights.length === 4);
+    assert.ok(Array.isArray(data.focusAreas) && data.focusAreas.length === 3);
+    assert.ok(Array.isArray(data.projects) && data.projects.length >= 3);
+  });
+
+  it('serves the SVG favicon on /favicon.svg', async () => {
+    const res = await fetch(`${baseUrl}/favicon.svg`);
+    const body = await res.text();
+    assert.equal(res.status, 200);
+    assert.equal(res.headers.get('content-type'), 'image/svg+xml');
+    assert.match(body, /<svg/);
   });
 
   it('serves the downloaded resume PDF on /Naseem_DevOps.pdf', async () => {

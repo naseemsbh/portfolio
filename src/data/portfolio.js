@@ -3,26 +3,50 @@
 const portfolioData = {
   profile: {
     name: 'Naseem Sabah A P',
-    role: 'DevOps Trainee & Application Delivery Engineer',
+    role: 'Application Developer',
     tagline:
-      'B.Tech Information Technology (2026) graduate building reliable containerized deployments, CI/CD workflows, observability stacks, and full-stack applications.',
+      'B.Tech Information Technology (2026) graduate building cross-platform mobile applications and full-stack web platforms with Flutter, Firebase, Node.js, Python Flask, and PostgreSQL.',
     location: 'Palakkad, Kerala, India',
     email: 'naseemsabah808@gmail.com',
-    phone: '+91 9207927343',
     github: 'https://github.com/naseemsbh',
     linkedin: 'https://linkedin.com/in/naseem-sabah-ap',
     liveUrl: 'https://devops-portfolio-rm6d.onrender.com/',
     resumeUrl: '/Naseem_DevOps.pdf',
-    availability: 'Open to DevOps Trainee & Cloud Operations roles',
+    availability: 'Open to Application Developer & Software Engineer roles',
   },
 
   summary:
-    'Strong foundation in Linux administration, TCP/IP/DNS/HTTP networking, and containerized deployments using Docker, Kubernetes (Minikube), Nginx, and Prometheus/Grafana. Experienced in bridging application development (Flutter/Firebase, Flask, Node.js) with production-style application delivery, automation, and observability.',
+    'Focused on clean modular architecture, responsive user interfaces, secure authentication flows, and reliable backend APIs backed by hands-on experience in Git workflows, Docker, and cloud fundamentals.',
+
+  highlights: [
+    { value: '4', label: 'Featured Projects', detail: 'Mobile, Full-Stack Web & Systems' },
+    { value: '6', label: 'App Feature Modules', detail: 'Expense Tracker Pro Clean Architecture' },
+    { value: 'Full-Stack', label: 'Core Engineering', detail: 'Flutter, Node.js, Flask & Firebase' },
+    { value: '2026', label: 'B.Tech IT · CUSAT', detail: 'Software Intern & Builder' },
+  ],
+
+  focusAreas: [
+    {
+      title: 'Cross-Platform Mobile Apps',
+      stack: 'Flutter · Dart · Material 3',
+      detail: 'Modular multi-screen apps with responsive dark UIs, local persistence, and native device integrations.',
+    },
+    {
+      title: 'Backend & Cloud Data',
+      stack: 'Firebase · Node.js · Flask · PostgreSQL',
+      detail: 'REST APIs, real-time Firestore collections, authentication gates, and persistent relational storage.',
+    },
+    {
+      title: 'Clean Delivery & Deployment',
+      stack: 'Git · Docker · Nginx · Render',
+      detail: 'Structured repositories, automated checks, and containerized hosting for reliable production releases.',
+    },
+  ],
 
   featuredProject: {
     id: 'expense-tracker',
     name: 'Expense Tracker Pro',
-    subtitle: 'Flagship Mobile Application & Cloud-Backed Finance Platform',
+    subtitle: 'Cross-Platform Personal Finance Application',
     repoUrl: 'https://github.com/naseemsbh/expense-tracker',
     stack: [
       'Flutter',
@@ -30,21 +54,18 @@ const portfolioData = {
       'Firebase Auth',
       'Cloud Firestore',
       'SharedPreferences',
-      'Material 3 Dark UI',
+      'Material 3',
     ],
     overview:
-      'A full-featured personal finance management mobile application built with Flutter and Firebase. Engineered with a modular feature-based architecture for multi-account tracking, MPIN-verified money movement, contact-based payments, and goal-oriented Savings Pots.',
+      'A personal finance management mobile application built with Flutter and Firebase. Designed with a modular feature-first architecture supporting multiple bank accounts, MPIN-verified money transfers, contact-based payments, and goal-oriented Savings Pots.',
     highlights: [
       'Firebase Authentication paired with local phone persistence (SharedPreferences) and MPIN verification gates.',
       'Real-time Cloud Firestore synchronization for user profiles, linked bank accounts, transactions, and savings pots.',
-      'Complete money movement workflows: Expense/Income logging, Pay Anyone with device contacts, and Self-Transfers.',
-      'Dark-themed Material 3 UI (#000000 canvas with #FFD700 gold accents), native splash video, and custom adaptive launcher icons.',
+      'Complete money movement workflows: Expense & Income logging, Pay Anyone with device contacts, and Self-Transfers.',
+      'Dark-themed Material 3 UI (#000000 canvas with #FFD700 gold accents), native splash video, and adaptive launcher icons.',
     ],
     architecture: {
       pattern: 'Feature-First Clean Modular Architecture (lib/features/)',
-      client: 'Flutter / Dart Cross-Platform Client (Android, iOS, Web, Desktop targets)',
-      authLayer: 'FirebaseAuth + AuthService + MPIN Verification Gate',
-      dataLayer: 'Cloud Firestore (users, accounts, transactions, pots) + SharedPreferences',
       modules: [
         {
           name: 'auth',
@@ -132,88 +153,77 @@ const portfolioData = {
     },
   },
 
-  devopsProjects: [
+  projects: [
     {
       id: 'gamevault',
-      name: 'GameVault – Containerized Gaming Catalog',
-      category: 'Containers & Kubernetes',
+      name: 'GameVault – Full-Stack Gaming Catalog',
+      category: 'Web Application & REST API',
       repoUrl: 'https://github.com/naseemsbh',
-      stack: ['Docker', 'Docker Compose', 'Kubernetes', 'Minikube', 'Nginx', 'Flask', 'PostgreSQL', 'YAML'],
+      stack: ['HTML/CSS/JS', 'Python Flask', 'PostgreSQL', 'Nginx', 'Docker', 'Kubernetes'],
       summary:
-        'Multi-tier gaming catalog featuring an HTML/CSS/JS frontend, Python Flask REST API, and PostgreSQL database orchestrated across Docker Compose and Kubernetes.',
+        'Multi-tier gaming catalog web application pairing an interactive HTML/CSS/JavaScript frontend with a Python Flask REST API and PostgreSQL database.',
       highlights: [
-        'Containerized with Docker Compose using named volumes for persistent PostgreSQL state and Nginx reverse proxy for frontend + API routing.',
-        'Deployed to Minikube using Deployments, Services, PostgreSQL StatefulSet with PVC, ConfigMap, Secret, and Ingress.',
-        'Configured readiness/liveness probes and verified zero data loss across pod recreation.',
+        'Designed REST API endpoints for catalog management backed by persistent PostgreSQL storage.',
+        'Configured Nginx to serve the frontend and reverse-proxy API requests cleanly.',
+        'Packaged for repeatable deployment with Docker Compose and Kubernetes manifests.',
       ],
     },
     {
       id: 'linux-monitoring',
-      name: 'Linux Server Monitoring System',
-      category: 'Observability & Reliability',
+      name: 'Server Telemetry & Alerting Dashboard',
+      category: 'Systems & Observability',
       repoUrl: 'https://github.com/naseemsbh',
       stack: ['Ubuntu', 'Prometheus', 'Node Exporter', 'Grafana', 'PromQL', 'systemd'],
       summary:
-        'End-to-end infrastructure telemetry pipeline built on Ubuntu VM to scrape, visualize, and alert on host-level CPU, memory, disk, and network health.',
+        'Infrastructure monitoring setup on Ubuntu VM collecting CPU, memory, disk, and network metrics into visual Grafana dashboards.',
       highlights: [
-        'Configured Prometheus, Node Exporter, and Grafana to collect and visualize real-time system metrics.',
-        'Authored PromQL dashboards and alert rules for exporter availability and resource saturation thresholds.',
-        'Managed all three components as systemd services and verified automatic recovery across VM reboots.',
+        'Built PromQL queries and alert rules for host availability and resource utilization thresholds.',
+        'Configured Prometheus, Node Exporter, and Grafana as systemd services with automatic reboot recovery.',
       ],
     },
     {
       id: 'nginx-resume',
-      name: 'Nginx Resume Website with Custom Local Domain',
-      category: 'Networking & Web Delivery',
+      name: 'Static Resume Site & Virtual Host Routing',
+      category: 'Web Delivery',
       repoUrl: 'https://github.com/naseemsbh',
-      stack: ['Nginx', 'Ubuntu', 'WSL2', 'HTTP', 'DNS/hosts', 'curl'],
+      stack: ['Nginx', 'HTML/CSS', 'Ubuntu WSL2', 'HTTP', 'curl'],
       summary:
-        'Configured an Nginx virtual host (server block) on Ubuntu (WSL2) to deliver a static resume site under a custom local domain mapped via Windows hosts.',
+        'Static portfolio/resume site served through an Nginx virtual host server block under a custom local domain.',
       highlights: [
-        'Built custom Nginx server block routing and verified syntax and HTTP responses using nginx -t, curl, and browser testing.',
-        'Demonstrated DNS/hosts name resolution across Windows host and WSL2 Linux networking.',
+        'Configured custom domain resolution and Nginx server block routing on Ubuntu (WSL2).',
+        'Validated configuration syntax and HTTP responses using nginx -t and curl.',
       ],
     },
   ],
 
   skills: [
     {
-      group: 'Linux & Scripting',
-      items: ['Ubuntu', 'Linux CLI', 'systemd', 'File Permissions', 'Users & Groups', 'cron', 'journalctl', 'Bash', 'Python'],
+      group: 'Mobile & Frontend',
+      items: ['Flutter', 'Dart', 'JavaScript', 'HTML5', 'CSS3', 'Material 3 UI'],
     },
     {
-      group: 'Containers & Kubernetes',
-      items: ['Docker', 'Dockerfile', 'Docker Compose', 'Kubernetes', 'Minikube', 'kubectl', 'StatefulSets & PVCs'],
+      group: 'Backend & APIs',
+      items: ['Node.js', 'Python', 'Flask', 'PHP', 'REST APIs'],
     },
     {
-      group: 'Networking & Web Delivery',
-      items: ['TCP/IP', 'DNS', 'HTTP/HTTPS', 'Nginx Reverse Proxy', 'Virtual Hosts', 'Ingress'],
+      group: 'Databases & Cloud Services',
+      items: ['Firebase Auth', 'Cloud Firestore', 'PostgreSQL', 'SharedPreferences', 'Microsoft Azure (Fundamentals)'],
     },
     {
-      group: 'CI/CD & Cloud',
-      items: ['Git (Branching, PRs)', 'GitHub Actions', 'Microsoft Azure (Fundamentals)', 'Firebase'],
+      group: 'Version Control & Testing',
+      items: ['Git (Branching, Merging, PRs)', 'GitHub', 'GitHub Actions', 'Node Test Runner'],
     },
     {
-      group: 'Monitoring & Databases',
-      items: ['Prometheus', 'Grafana', 'Node Exporter', 'PromQL', 'PostgreSQL', 'Cloud Firestore'],
+      group: 'Containers & Web Servers',
+      items: ['Docker', 'Docker Compose', 'Kubernetes', 'Minikube', 'Nginx'],
     },
     {
-      group: 'Application Development',
-      items: ['Flutter', 'Dart', 'Node.js', 'Flask', 'JavaScript', 'PHP'],
+      group: 'Operating Systems & Monitoring',
+      items: ['Ubuntu', 'Linux CLI', 'Bash', 'Prometheus', 'Grafana'],
     },
   ],
 
   experience: [
-    {
-      title: 'Cloud and DevOps Engineering Training',
-      organization: 'Akumen',
-      period: 'Ongoing',
-      type: 'Technical Training',
-      bullets: [
-        'Hands-on labs in Linux system administration, networking fundamentals, Nginx, Docker, Kubernetes, and GitHub Actions CI/CD workflows.',
-        'Monitoring and logging labs with Prometheus, Grafana, Netdata, rsyslog, journalctl, and logrotate, alongside cloud platform fundamentals.',
-      ],
-    },
     {
       title: 'Software Development Intern',
       organization: 'TOUCHQ Software Solutions Pvt. Ltd.',
@@ -222,6 +232,16 @@ const portfolioData = {
       bullets: [
         'Developed frontend and backend features for the company web platform using JavaScript, Node.js, and PHP.',
         'Collaborated with the engineering team on UI design, backend workflows, and Git-based version control.',
+      ],
+    },
+    {
+      title: 'Cloud and DevOps Engineering Training',
+      organization: 'Akumen',
+      period: 'Ongoing',
+      type: 'Technical Training',
+      bullets: [
+        'Hands-on training in Linux administration, networking fundamentals, Nginx, Docker, Kubernetes, and GitHub Actions workflows.',
+        'Practical labs with Prometheus, Grafana, logging tools, and cloud platform fundamentals.',
       ],
     },
   ],
@@ -238,34 +258,6 @@ const portfolioData = {
       institution: 'Cisco Networking Academy',
       period: 'June 2026',
       detail: 'Getting Started with Cisco Packet Tracer; Introduction to IoT and Digital Transformation; Introduction to Cybersecurity',
-    },
-  ],
-
-  deliveryPipeline: [
-    {
-      stage: '01 · Source & Modular App',
-      artifact: 'src/server.js + public/',
-      detail: 'Zero-dependency Node.js 22 service serving the portfolio SPA, live JSON API, and Expense Tracker Pro explorer.',
-    },
-    {
-      stage: '02 · Automated CI Gate',
-      artifact: '.github/workflows/ci-cd.yml',
-      detail: 'Runs node --test integration assertions, Docker image build, and live container /health smoke verification.',
-    },
-    {
-      stage: '03 · Hardened Container',
-      artifact: 'Dockerfile',
-      detail: 'Alpine-based image running as a non-root user with built-in HEALTHCHECK probing /health.',
-    },
-    {
-      stage: '04 · Edge Proxy & Compose',
-      artifact: 'nginx/default.conf + docker-compose.yml',
-      detail: 'Nginx reverse proxy fronts the Node app while Prometheus scrapes /metrics and Grafana visualizes runtime telemetry.',
-    },
-    {
-      stage: '05 · Kubernetes Rollout',
-      artifact: 'k8s/*.yaml',
-      detail: 'Namespace, ConfigMap, Deployment (readiness/liveness probes, resource limits), ClusterIP Service, and Ingress.',
     },
   ],
 };

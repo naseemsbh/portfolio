@@ -8,19 +8,61 @@ async function fetchJson(url) {
   return response.json();
 }
 
-async function fetchText(url) {
-  const response = await fetch(url, { cache: 'no-store' });
-  if (!response.ok) {
-    throw new Error(`HTTP ${response.status} from ${url}`);
-  }
-  return response.text();
-}
-
 function createChip(label, isGold = false) {
   const span = document.createElement('span');
   span.className = isGold ? 'chip chip-gold' : 'chip';
   span.textContent = label;
   return span;
+}
+
+function renderFocusAreas(focusAreas) {
+  const list = document.getElementById('focus-list');
+  if (!list || !Array.isArray(focusAreas)) return;
+
+  list.innerHTML = '';
+  focusAreas.forEach((area) => {
+    const item = document.createElement('div');
+    item.className = 'focus-item';
+
+    const title = document.createElement('h3');
+    title.textContent = area.title;
+
+    const stack = document.createElement('div');
+    stack.className = 'focus-stack';
+    stack.textContent = area.stack;
+
+    const detail = document.createElement('p');
+    detail.textContent = area.detail;
+
+    item.append(title, stack, detail);
+    list.appendChild(item);
+  });
+}
+
+function renderHighlights(highlights) {
+  const strip = document.getElementById('highlights-strip');
+  if (!strip || !Array.isArray(highlights)) return;
+
+  strip.innerHTML = '';
+  highlights.forEach((item) => {
+    const tile = document.createElement('div');
+    tile.className = 'metric-tile';
+
+    const val = document.createElement('div');
+    val.className = 'metric-value';
+    val.textContent = item.value;
+
+    const label = document.createElement('div');
+    label.className = 'metric-label';
+    label.textContent = item.label;
+
+    const detail = document.createElement('div');
+    detail.className = 'metric-detail';
+    detail.textContent = item.detail;
+
+    tile.append(val, label, detail);
+    strip.appendChild(tile);
+  });
 }
 
 function renderFeaturedProject(project) {
@@ -90,32 +132,8 @@ function renderFeaturedProject(project) {
   }
 }
 
-function renderDeliveryPipeline(stages) {
-  const grid = document.getElementById('pipeline-grid');
-  grid.innerHTML = '';
-  stages.forEach((item) => {
-    const card = document.createElement('article');
-    card.className = 'pipeline-card';
-
-    const stage = document.createElement('div');
-    stage.className = 'pipeline-stage';
-    stage.textContent = item.stage;
-
-    const artifact = document.createElement('div');
-    artifact.className = 'pipeline-artifact';
-    artifact.textContent = item.artifact;
-
-    const detail = document.createElement('p');
-    detail.className = 'pipeline-detail';
-    detail.textContent = item.detail;
-
-    card.append(stage, artifact, detail);
-    grid.appendChild(card);
-  });
-}
-
-function renderDevOpsProjects(projects) {
-  const grid = document.getElementById('devops-projects-grid');
+function renderProjects(projects) {
+  const grid = document.getElementById('projects-grid');
   grid.innerHTML = '';
   projects.forEach((proj) => {
     const card = document.createElement('article');
@@ -224,7 +242,7 @@ function renderTimeline(experience, education) {
     org.textContent = item.institution;
 
     const detail = document.createElement('p');
-    detail.className = 'pipeline-detail';
+    detail.className = 'detail-text';
     detail.textContent = item.detail;
 
     card.append(head, org, detail);
@@ -232,58 +250,106 @@ function renderTimeline(experience, education) {
   });
 }
 
-async function refreshTelemetry() {
-  const healthEl = document.getElementById('telemetry-health');
-  const metricsEl = document.getElementById('telemetry-metrics');
-  const pillText = document.getElementById('health-pill-text');
+function setupNavigation() {
+  const toggle = document.getElementById('menu-toggle');
+  const nav = document.getElementById('primary-nav');
+  if (!nav) return;
 
-  try {
-    const [health, metricsText] = await Promise.all([
-      fetchJson('/health'),
-      fetchText('/metrics'),
-    ]);
+  const links = Array.from(nav.querySelectorAll('a'));
 
-    healthEl.textContent = JSON.stringify(health, null, 2);
-    const previewLines = metricsText
-      .split('\n')
-      .filter((line) => line && !line.startsWith('#'))
-      .slice(0, 6)
-      .join('\n');
-    metricsEl.textContent = previewLines;
-    pillText.textContent = `healthy · up ${health.uptimeSeconds}s`;
-  } catch (error) {
-    healthEl.textContent = `Error polling /health: ${error.message}`;
-    pillText.textContent = 'health probe error';
+  if (toggle) {
+    toggle.addEventListener('click', (event) => {
+      event.stopPropagation();
+      const isOpen = nav.classList.toggle('open');
+      toggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+    });
+
+    document.addEventListener('click', (event) => {
+      if (!nav.classList.contains('open')) return;
+      if (!nav.contains(event.target) && !toggle.contains(event.target)) {
+        nav.classList.remove('open');
+        toggle.setAttribute('aria-expanded', 'false');
+      }
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && nav.classList.contains('open')) {
+        nav.classList.remove('open');
+        toggle.setAttribute('aria-expanded', 'false');
+        toggle.focus();
+      }
+    });
+  }
+
+  links.forEach((link) => {
+    link.addEventListener('click', () => {
+      nav.classList.remove('open');
+      if (toggle) toggle.setAttribute('aria-expanded', 'false');
+    });
+  });
+
+  const sections = links
+    .map((link) => document.querySelector(link.getAttribute('href')))
+    .filter(Boolean);
+
+  if ('IntersectionObserver' in window && sections.length > 0) {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          const id = `#${entry.target.id}`;
+          links.forEach((a) => {
+            a.classList.toggle('active', a.getAttribute('href') === id);
+          });
+        });
+      },
+      { rootMargin: '-25% 0px -60% 0px' }
+    );
+    sections.forEach((sec) => observer.observe(sec));
   }
 }
 
-async function init() {
-  const terminalTitle = document.getElementById('terminal-title');
-  if (terminalTitle && window.location.host) {
-    terminalTitle.textContent = `live-delivery-probe · ${window.location.host}`;
-  }
+function setupCopyEmail(email) {
+  const copyEmailBtn = document.getElementById('copy-email');
+  if (!copyEmailBtn) return;
 
+  copyEmailBtn.addEventListener('click', async () => {
+    if (!navigator.clipboard) return;
+    try {
+      await navigator.clipboard.writeText(email);
+      copyEmailBtn.textContent = 'Copied Email!';
+      setTimeout(() => {
+        copyEmailBtn.textContent = 'Copy Email';
+      }, 2000);
+    } catch (_) {
+      copyEmailBtn.textContent = email;
+    }
+  });
+}
+
+async function init() {
+  setupNavigation();
+
+  let contactEmail = 'naseemsabah808@gmail.com';
   try {
     const data = await fetchJson('/api/portfolio');
+    contactEmail = data.profile.email || contactEmail;
     document.getElementById('availability-text').textContent = data.profile.availability;
     document.getElementById('hero-name').textContent = data.profile.name;
     document.getElementById('hero-role').textContent = data.profile.role;
     document.getElementById('hero-summary').textContent = `${data.profile.tagline} ${data.summary}`;
 
+    renderFocusAreas(data.focusAreas);
+    renderHighlights(data.highlights);
     renderFeaturedProject(data.featuredProject);
-    renderDeliveryPipeline(data.deliveryPipeline);
-    renderDevOpsProjects(data.devopsProjects);
+    renderProjects(data.projects);
     renderSkills(data.skills);
     renderTimeline(data.experience, data.education);
   } catch (error) {
     console.error('Failed to hydrate portfolio data:', error);
   }
 
-  await refreshTelemetry();
-  setInterval(refreshTelemetry, 5000);
-
-  document.getElementById('refresh-telemetry').addEventListener('click', refreshTelemetry);
-  document.getElementById('health-pill').addEventListener('click', refreshTelemetry);
+  setupCopyEmail(contactEmail);
 }
 
 document.addEventListener('DOMContentLoaded', init);

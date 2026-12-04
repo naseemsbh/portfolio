@@ -180,11 +180,12 @@ function createAppServer() {
       const data = fs.readFileSync(filePath);
       recordRequest(pathname === '/' ? '/' : 'static');
 
+      const isMutableAsset = ext === '.html' || ext === '.css' || ext === '.js';
       res.writeHead(200, {
         ...SECURITY_HEADERS,
         'Content-Type': contentType,
         'Content-Length': data.length,
-        'Cache-Control': ext === '.html' ? 'no-cache' : 'public, max-age=3600',
+        'Cache-Control': isMutableAsset ? 'no-cache' : 'public, max-age=3600',
       });
       if (method === 'HEAD') {
         res.end();
