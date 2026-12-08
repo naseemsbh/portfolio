@@ -5,14 +5,14 @@ const portfolioData = {
     name: 'Naseem Sabah A P',
     role: 'Application Developer',
     tagline:
-      'B.Tech Information Technology (2026) graduate building cross-platform mobile applications and full-stack web platforms with Flutter, Firebase, Node.js, Python Flask, and PostgreSQL.',
+      'I build Flutter apps and full-stack web applications with Firebase, Node.js, Flask, and PostgreSQL.',
     location: 'Palakkad, Kerala, India',
     email: 'naseemsabah808@gmail.com',
     github: 'https://github.com/naseemsbh',
     linkedin: 'https://linkedin.com/in/naseem-sabah-ap',
     liveUrl: 'https://naseem-portfolio.onrender.com/',
     resumeUrl: '/Naseem_DevOps.pdf',
-    availability: 'Open to Application Developer & Software Engineer roles',
+    availability: 'Open to developer and software engineering roles',
   },
 
   summary:
@@ -57,12 +57,11 @@ const portfolioData = {
       'Material 3',
     ],
     overview:
-      'A personal finance management mobile application built with Flutter and Firebase. Designed with a modular feature-first architecture supporting multiple bank accounts, MPIN-verified money transfers, contact-based payments, and goal-oriented Savings Pots.',
+      'A Flutter finance app for tracking expenses across accounts, setting savings goals, and reviewing balances in one place.',
     highlights: [
-      'Firebase Authentication paired with local phone persistence (SharedPreferences) and MPIN verification gates.',
-      'Real-time Cloud Firestore synchronization for user profiles, linked bank accounts, transactions, and savings pots.',
-      'Complete money movement workflows: Expense & Income logging, Pay Anyone with device contacts, and Self-Transfers.',
-      'Dark-themed Material 3 UI (#000000 canvas with #FFD700 gold accents), native splash video, and adaptive launcher icons.',
+      'Uses Firebase Auth for sign-in and MPIN checks for transfer flows.',
+      'Syncs linked accounts, transactions, and savings goals in real time with Cloud Firestore.',
+      'Organizes income, expenses, and transfers across accounts.',
     ],
     architecture: {
       pattern: 'Feature-First Clean Modular Architecture (lib/features/)',

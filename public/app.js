@@ -9,60 +9,10 @@ async function fetchJson(url) {
 }
 
 function createChip(label, isGold = false) {
-  const span = document.createElement('span');
-  span.className = isGold ? 'chip chip-gold' : 'chip';
-  span.textContent = label;
-  return span;
-}
-
-function renderFocusAreas(focusAreas) {
-  const list = document.getElementById('focus-list');
-  if (!list || !Array.isArray(focusAreas)) return;
-
-  list.innerHTML = '';
-  focusAreas.forEach((area) => {
-    const item = document.createElement('div');
-    item.className = 'focus-item';
-
-    const title = document.createElement('h3');
-    title.textContent = area.title;
-
-    const stack = document.createElement('div');
-    stack.className = 'focus-stack';
-    stack.textContent = area.stack;
-
-    const detail = document.createElement('p');
-    detail.textContent = area.detail;
-
-    item.append(title, stack, detail);
-    list.appendChild(item);
-  });
-}
-
-function renderHighlights(highlights) {
-  const strip = document.getElementById('highlights-strip');
-  if (!strip || !Array.isArray(highlights)) return;
-
-  strip.innerHTML = '';
-  highlights.forEach((item) => {
-    const tile = document.createElement('div');
-    tile.className = 'metric-tile';
-
-    const val = document.createElement('div');
-    val.className = 'metric-value';
-    val.textContent = item.value;
-
-    const label = document.createElement('div');
-    label.className = 'metric-label';
-    label.textContent = item.label;
-
-    const detail = document.createElement('div');
-    detail.className = 'metric-detail';
-    detail.textContent = item.detail;
-
-    tile.append(val, label, detail);
-    strip.appendChild(tile);
-  });
+  const chip = document.createElement(isGold ? 'li' : 'span');
+  chip.className = isGold ? 'chip chip-gold' : 'chip';
+  chip.textContent = label;
+  return chip;
 }
 
 function renderFeaturedProject(project) {
@@ -84,12 +34,16 @@ function renderFeaturedProject(project) {
   });
 
   const modules = project.architecture.modules;
+  if (!modules.length) return;
+
   function selectModule(index) {
     const mod = modules[index];
     Array.from(tabs.children).forEach((btn, idx) => {
-      btn.classList.toggle('active', idx === index);
-      btn.setAttribute('aria-selected', idx === index ? 'true' : 'false');
+      const selected = idx === index;
+      btn.setAttribute('aria-selected', String(selected));
+      btn.tabIndex = selected ? 0 : -1;
     });
+    panel.setAttribute('aria-labelledby', tabs.children[index].id);
 
     panel.innerHTML = '';
     const title = document.createElement('h4');
@@ -101,8 +55,6 @@ function renderFeaturedProject(project) {
 
     const summaryEl = document.createElement('p');
     summaryEl.className = 'lead-text';
-    summaryEl.style.marginTop = '0.5rem';
-    summaryEl.style.marginBottom = '0';
     summaryEl.textContent = mod.summary;
 
     const filesWrap = document.createElement('div');
@@ -121,15 +73,33 @@ function renderFeaturedProject(project) {
     const btn = document.createElement('button');
     btn.type = 'button';
     btn.className = 'module-tab';
-    btn.role = 'tab';
+    btn.id = `module-tab-${index}`;
+    btn.setAttribute('role', 'tab');
+    btn.setAttribute('aria-controls', panel.id);
     btn.textContent = mod.name;
     btn.addEventListener('click', () => selectModule(index));
     tabs.appendChild(btn);
   });
 
-  if (modules.length > 0) {
-    selectModule(0);
-  }
+  tabs.addEventListener('keydown', (event) => {
+    const current = Array.from(tabs.children).indexOf(event.target);
+    if (current === -1) return;
+
+    let next;
+    switch (event.key) {
+      case 'ArrowLeft': next = (current - 1 + modules.length) % modules.length; break;
+      case 'ArrowRight': next = (current + 1) % modules.length; break;
+      case 'Home': next = 0; break;
+      case 'End': next = modules.length - 1; break;
+      default: return;
+    }
+    event.preventDefault();
+    selectModule(next);
+    tabs.children[next].focus();
+  });
+
+  selectModule(0);
+  document.getElementById('architecture').hidden = false;
 }
 
 function renderProjects(projects) {
@@ -156,7 +126,6 @@ function renderProjects(projects) {
 
     const list = document.createElement('ul');
     list.className = 'check-list';
-    list.style.marginBottom = '0';
     proj.highlights.forEach((hl) => {
       const li = document.createElement('li');
       li.textContent = hl;
@@ -180,7 +149,6 @@ function renderSkills(groups) {
 
     const row = document.createElement('div');
     row.className = 'stack-row';
-    row.style.marginBottom = '0';
     group.items.forEach((skill) => row.appendChild(createChip(skill)));
 
     card.append(title, row);
@@ -212,7 +180,6 @@ function renderTimeline(experience, education) {
 
     const list = document.createElement('ul');
     list.className = 'check-list';
-    list.style.marginBottom = '0';
     item.bullets.forEach((b) => {
       const li = document.createElement('li');
       li.textContent = b;
@@ -250,106 +217,56 @@ function renderTimeline(experience, education) {
   });
 }
 
-function setupNavigation() {
-  const toggle = document.getElementById('menu-toggle');
-  const nav = document.getElementById('primary-nav');
-  if (!nav) return;
+function setupContact() {
+  const emailLink = document.getElementById('contact-email');
+  const emailAction = document.getElementById('email-action');
+  const copyButton = document.getElementById('copy-email');
+  const status = document.getElementById('copy-status');
 
-  const links = Array.from(nav.querySelectorAll('a'));
-
-  if (toggle) {
-    toggle.addEventListener('click', (event) => {
-      event.stopPropagation();
-      const isOpen = nav.classList.toggle('open');
-      toggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
-    });
-
-    document.addEventListener('click', (event) => {
-      if (!nav.classList.contains('open')) return;
-      if (!nav.contains(event.target) && !toggle.contains(event.target)) {
-        nav.classList.remove('open');
-        toggle.setAttribute('aria-expanded', 'false');
-      }
-    });
-
-    document.addEventListener('keydown', (event) => {
-      if (event.key === 'Escape' && nav.classList.contains('open')) {
-        nav.classList.remove('open');
-        toggle.setAttribute('aria-expanded', 'false');
-        toggle.focus();
+  if (navigator.clipboard?.writeText) {
+    copyButton.hidden = false;
+    copyButton.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(emailLink.textContent);
+        status.textContent = 'Email address copied.';
+      } catch {
+        status.textContent = 'Copy failed. Select the email address or use Send an email.';
       }
     });
   }
 
-  links.forEach((link) => {
-    link.addEventListener('click', () => {
-      nav.classList.remove('open');
-      if (toggle) toggle.setAttribute('aria-expanded', 'false');
-    });
-  });
-
-  const sections = links
-    .map((link) => document.querySelector(link.getAttribute('href')))
-    .filter(Boolean);
-
-  if ('IntersectionObserver' in window && sections.length > 0) {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (!entry.isIntersecting) return;
-          const id = `#${entry.target.id}`;
-          links.forEach((a) => {
-            a.classList.toggle('active', a.getAttribute('href') === id);
-          });
-        });
-      },
-      { rootMargin: '-25% 0px -60% 0px' }
-    );
-    sections.forEach((sec) => observer.observe(sec));
-  }
-}
-
-function setupCopyEmail(email) {
-  const copyEmailBtn = document.getElementById('copy-email');
-  if (!copyEmailBtn) return;
-
-  copyEmailBtn.addEventListener('click', async () => {
-    if (!navigator.clipboard) return;
-    try {
-      await navigator.clipboard.writeText(email);
-      copyEmailBtn.textContent = 'Copied Email!';
-      setTimeout(() => {
-        copyEmailBtn.textContent = 'Copy Email';
-      }, 2000);
-    } catch (_) {
-      copyEmailBtn.textContent = email;
-    }
-  });
+  return (email) => {
+    emailLink.textContent = email;
+    emailLink.href = `mailto:${email}`;
+    emailAction.href = emailLink.href;
+  };
 }
 
 async function init() {
-  setupNavigation();
-
-  let contactEmail = 'naseemsabah808@gmail.com';
+  const updateContact = setupContact();
   try {
     const data = await fetchJson('/api/portfolio');
-    contactEmail = data.profile.email || contactEmail;
+    if (data.profile.email) updateContact(data.profile.email);
     document.getElementById('availability-text').textContent = data.profile.availability;
     document.getElementById('hero-name').textContent = data.profile.name;
     document.getElementById('hero-role').textContent = data.profile.role;
-    document.getElementById('hero-summary').textContent = `${data.profile.tagline} ${data.summary}`;
+    document.getElementById('hero-summary').textContent = data.profile.tagline;
 
-    renderFocusAreas(data.focusAreas);
-    renderHighlights(data.highlights);
     renderFeaturedProject(data.featuredProject);
     renderProjects(data.projects);
     renderSkills(data.skills);
     renderTimeline(data.experience, data.education);
   } catch (error) {
-    console.error('Failed to hydrate portfolio data:', error);
+    console.error('Failed to load portfolio data:', error);
+    for (const id of ['projects-grid', 'skills-grid', 'experience-list', 'education-list']) {
+      const section = document.getElementById(id);
+      if (section.childElementCount) continue;
+      const message = document.createElement('p');
+      message.className = 'load-error';
+      message.textContent = 'Details are unavailable right now.';
+      section.appendChild(message);
+    }
   }
-
-  setupCopyEmail(contactEmail);
 }
 
 document.addEventListener('DOMContentLoaded', init);
