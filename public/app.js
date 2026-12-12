@@ -406,11 +406,15 @@ function renderSkills(groups) {
     name.className = 'discipline-name';
     name.textContent = group.group;
 
+    const head = document.createElement('div');
+    head.className = 'discipline-head';
+    head.append(num, name);
+
     const tags = document.createElement('div');
     tags.className = 'tag-row';
     group.items.forEach((skill) => tags.appendChild(createTag(skill)));
 
-    row.append(num, name, tags);
+    row.append(head, tags);
     grid.appendChild(row);
   });
 }
@@ -430,7 +434,7 @@ function renderExperienceFrames(experience) {
 
     const idEl = document.createElement('span');
     idEl.className = 'frame-id';
-    idEl.textContent = `Fr. ${String(index + 1).padStart(2, '0')} / ${total}`;
+    idEl.textContent = `${String(index + 1).padStart(2, '0')} / ${total}`;
 
     const periodEl = document.createElement('span');
     periodEl.className = 'frame-period';

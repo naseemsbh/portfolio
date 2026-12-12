@@ -45,7 +45,7 @@ const portfolioData = {
 
   featuredProject: {
     id: 'expense-tracker',
-    name: 'Expense Tracker Pro',
+    name: 'Expense Tracker Pro (Trackor)',
     subtitle: 'Cross-Platform Personal Finance Application',
     repoUrl: 'https://github.com/naseemsbh/expense-tracker',
     stack: [
@@ -63,7 +63,7 @@ const portfolioData = {
       'Firebase Authentication paired with local phone persistence (SharedPreferences) and 4-digit MPIN security gates.',
       'Real-time Cloud Firestore synchronization for user profiles, linked bank accounts, cash wallets, transactions, and savings pots.',
       'Complete money movement workflows: Expense & Income logging, Pay Anyone with device contacts, and Self-Transfers.',
-      'Material 3 UI (#000000 canvas with gold accents), native Android Kotlin entry (MainActivity.kt), splash animation, and adaptive icons.',
+      'Dual-surface Material 3 UI pairing black-and-gold onboarding and security screens with a high-contrast light dashboard and ledger, plus native Android Kotlin entry (MainActivity.kt).',
     ],
     screenshots: [
       {
@@ -234,12 +234,12 @@ const portfolioData = {
     },
     {
       id: 'nginx-resume',
-      name: 'Static Resume Site & Virtual Host Routing',
+      name: 'Custom Domain Web Delivery & Nginx Routing',
       category: 'Web Delivery',
       repoUrl: 'https://github.com/naseemsbh',
       stack: ['Nginx', 'HTML/CSS', 'Ubuntu WSL2', 'HTTP', 'curl'],
       summary:
-        'Static portfolio/resume site served through an Nginx virtual host server block under a custom local domain.',
+        'Static portfolio web site served through an Nginx virtual host server block under a custom local domain.',
       highlights: [
         'Configured custom domain resolution and Nginx server block routing on Ubuntu (WSL2).',
         'Validated configuration syntax and HTTP responses using nginx -t and curl.',
