@@ -28,6 +28,9 @@ describe('Portfolio Application Delivery Server', () => {
     assert.match(res.headers.get('content-type') || '', /text\/html/);
     assert.match(html, /Naseem Sabah A P/);
     assert.match(html, /Expense Tracker Pro/);
+    assert.match(html, /Kotlin/);
+    assert.doesNotMatch(html, /Open · 2026/);
+    assert.doesNotMatch(html, /AVAILABLE FOR APPLICATION DEVELOPER ROLES/);
   });
 
   it('responds healthy on /health and /healthz', async () => {
@@ -74,6 +77,9 @@ describe('Portfolio Application Delivery Server', () => {
     assert.equal(data.featuredProject.screenshots.length, 8);
     assert.ok(Array.isArray(data.highlights) && data.highlights.length === 4);
     assert.ok(Array.isArray(data.focusAreas) && data.focusAreas.length === 3);
+    assert.ok(Array.isArray(data.techIcons) && data.techIcons.length === 12);
+    assert.ok(Array.isArray(data.proficiency) && data.proficiency.length === 3);
+    assert.equal(data.education[0].monogram, 'CUSAT');
     assert.ok(Array.isArray(data.projects) && data.projects.length >= 3);
   });
 

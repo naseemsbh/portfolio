@@ -140,7 +140,6 @@ function setupScreenshotShowcase(screenshots) {
   const thumbsEl = document.getElementById('showcase-thumbs');
   const prevBtn = document.getElementById('showcase-prev');
   const nextBtn = document.getElementById('showcase-next');
-  const expandBtn = document.getElementById('showcase-expand');
   const phoneTrigger = document.getElementById('phone-trigger');
 
   const lightbox = document.getElementById('lightbox');
@@ -162,8 +161,13 @@ function setupScreenshotShowcase(screenshots) {
     const item = screenshots[activeIndex];
     const numStr = String(activeIndex + 1).padStart(2, '0');
 
+    imgEl.classList.add('is-switching');
     imgEl.src = item.src;
     imgEl.alt = `${item.title} — Expense Tracker Pro screenshot`;
+    window.requestAnimationFrame(() => {
+      imgEl.classList.remove('is-switching');
+    });
+
     if (counterEl) counterEl.textContent = `Screen ${numStr} / ${total}`;
     if (titleEl) titleEl.textContent = item.title;
     if (captionEl) captionEl.textContent = item.caption;
@@ -198,18 +202,37 @@ function setupScreenshotShowcase(screenshots) {
 
   thumbsEl.innerHTML = '';
   screenshots.forEach((item, index) => {
-    const pill = document.createElement('button');
-    pill.type = 'button';
-    pill.role = 'tab';
-    pill.className = 'thumb-pill';
-    pill.textContent = item.label;
-    pill.addEventListener('click', () => updateView(index));
-    thumbsEl.appendChild(pill);
+    const card = document.createElement('button');
+    card.type = 'button';
+    card.role = 'tab';
+    card.className = 'thumb-card';
+    card.setAttribute('aria-label', `View ${item.title}`);
+
+    const imgWrap = document.createElement('div');
+    imgWrap.className = 'thumb-img-wrap';
+    const thumbImg = document.createElement('img');
+    thumbImg.src = item.src;
+    thumbImg.alt = item.label;
+    thumbImg.loading = 'lazy';
+    imgWrap.appendChild(thumbImg);
+
+    const meta = document.createElement('div');
+    meta.className = 'thumb-meta';
+    const num = document.createElement('span');
+    num.className = 'thumb-num';
+    num.textContent = String(index + 1).padStart(2, '0');
+    const lbl = document.createElement('span');
+    lbl.className = 'thumb-label';
+    lbl.textContent = item.label;
+    meta.append(num, lbl);
+
+    card.append(imgWrap, meta);
+    card.addEventListener('click', () => updateView(index));
+    thumbsEl.appendChild(card);
   });
 
   if (prevBtn) prevBtn.addEventListener('click', () => updateView(activeIndex - 1));
   if (nextBtn) nextBtn.addEventListener('click', () => updateView(activeIndex + 1));
-  if (expandBtn) expandBtn.addEventListener('click', openLightbox);
   if (phoneTrigger) {
     phoneTrigger.addEventListener('click', openLightbox);
     phoneTrigger.addEventListener('keydown', (event) => {
@@ -220,6 +243,7 @@ function setupScreenshotShowcase(screenshots) {
     });
   }
 
+  if (lbImg) lbImg.addEventListener('click', closeLightbox);
   if (lbClose) lbClose.addEventListener('click', closeLightbox);
   if (lbPrev) lbPrev.addEventListener('click', () => updateView(activeIndex - 1));
   if (lbNext) lbNext.addEventListener('click', () => updateView(activeIndex + 1));
@@ -284,6 +308,89 @@ function renderProjects(projects) {
   });
 }
 
+const TECH_SVGS = {
+  flutter: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14.314 0L2.3 12 6 15.7 21.684.013h-7.357zm.014 11.072L7.857 17.53l6.47 6.47H21.7l-6.46-6.468 6.46-6.46h-7.37z"/></svg>',
+  kotlin: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2 2h20L12 12l10 10H2V2z"/></svg>',
+  dart: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.105 4.105S9.158 1.58 11.684.316a3.079 3.079 0 0 1 1.481-.315c.766.047 1.677.788 1.677.788L24 9.948v9.789h-4.263V24H9.789l-9-9C.303 14.5 0 13.795 0 13.105c0-.319.18-.818.316-1.105l3.789-7.895z"/></svg>',
+  firebase: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3.89 15.672L6.255.461A.542.542 0 0 1 7.27.288l2.543 4.771zm16.794 3.692l-2.25-14a.54.54 0 0 0-.919-.295L3.316 19.365l7.856 4.427a1.621 1.621 0 0 0 1.588 0zM14.3 7.147l-1.82-3.482a.542.542 0 0 0-.96 0L3.53 17.984z"/></svg>',
+  nodejs: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11.998 24c-.321 0-.641-.084-.922-.247l-2.936-1.737c-.438-.245-.224-.332-.08-.383.585-.203.703-.25 1.328-.604.065-.037.151-.023.218.017l2.256 1.339c.082.045.197.045.272 0l8.795-5.076c.082-.047.134-.141.134-.238V6.921c0-.099-.053-.192-.137-.242l-8.791-5.072c-.081-.047-.189-.047-.271 0L3.075 6.68c-.085.049-.139.144-.139.241v10.15c0 .095.054.189.138.235l2.409 1.392c1.307.654 2.108-.116 2.108-.89V7.787c0-.142.114-.253.256-.253h1.115c.139 0 .255.112.255.253v10.021c0 1.745-.95 2.745-2.604 2.745-.508 0-.909 0-2.026-.551L2.28 18.675a1.856 1.856 0 0 1-.922-1.604V6.921c0-.659.353-1.275.922-1.603l8.795-5.082c.557-.315 1.296-.315 1.848 0l8.794 5.082c.57.329.924.944.924 1.603v10.15c0 .659-.354 1.273-.924 1.604l-8.794 5.078c-.282.163-.603.247-.925.247z"/></svg>',
+  python: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11.914 0C5.82 0 6.2 2.656 6.2 2.656l.007 2.752h5.814v.826H3.9S0 5.789 0 11.969c0 6.18 3.403 5.96 3.403 5.96h2.03v-2.867s-.109-3.42 3.35-3.42h5.766s3.24.052 3.24-3.148V3.202S18.28 0 11.914 0zM8.708 1.85a1.045 1.045 0 1 1 0 2.09 1.045 1.045 0 0 1 0-2.09zm3.378 22.15c6.094 0 5.714-2.656 5.714-2.656l-.007-2.752h-5.814v-.826h8.121S24 18.211 24 12.031c0-6.18-3.403-5.96-3.403-5.96h-2.03v2.867s.109 3.42-3.35 3.42H9.451s-3.24-.052-3.24 3.148v5.292S5.72 24 12.086 24zm3.206-1.85a1.045 1.045 0 1 1 0-2.09 1.045 1.045 0 0 1 0 2.09z"/></svg>',
+  flask: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 3h6M10 3v5.5L4.8 18.3A2 2 0 0 0 6.5 21h11a2 2 0 0 0 1.7-2.7L14 8.5V3"/><path d="M7.5 14h9"/></svg>',
+  postgres: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><ellipse cx="12" cy="5.5" rx="7.5" ry="3"/><path d="M4.5 5.5v13c0 1.66 3.36 3 7.5 3s7.5-1.34 7.5-3v-13"/><path d="M4.5 12c0 1.66 3.36 3 7.5 3s7.5-1.34 7.5-3"/></svg>',
+  javascript: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M0 0h24v24H0V0zm22.034 18.276c-.175-1.095-.888-2.015-3.003-2.873-.736-.345-1.554-.585-1.797-1.14-.091-.33-.105-.51-.046-.705.15-.646.915-.84 1.515-.66.39.12.75.42.976.9 1.034-.676 1.034-.676 1.755-1.125-.27-.42-.404-.601-.586-.78-.63-.705-1.469-1.065-2.834-1.034l-.705.089c-.676.165-1.32.525-1.71 1.005-1.14 1.291-.811 3.541.569 4.471 1.365 1.02 3.361 1.244 3.616 2.205.24 1.17-.87 1.545-1.966 1.41-.811-.18-1.26-.586-1.755-1.336l-1.83 1.051c.21.48.45.689.81 1.109 1.74 1.756 6.09 1.666 6.871-1.004.029-.09.24-.705.074-1.65l.046.067zm-8.983-7.245h-2.248c0 1.938-.009 3.864-.009 5.805 0 1.232.063 2.363-.138 2.711-.33.689-1.18.601-1.566.48-.396-.196-.597-.466-.83-.855-.063-.105-.11-.196-.127-.196l-1.825 1.125c.305.63.75 1.172 1.324 1.517.855.51 2.004.675 3.207.405.783-.226 1.458-.691 1.811-1.411.51-.93.402-2.07.397-3.346.012-2.054 0-4.109 0-6.179l.004-.056z"/></svg>',
+  docker: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.983 11.078h2.119a.186.186 0 00.186-.185V9.006a.186.186 0 00-.186-.186h-2.119a.185.185 0 00-.185.185v1.888c0 .102.083.185.185.185m-2.954-5.43h2.118a.186.186 0 00.186-.186V3.574a.186.186 0 00-.186-.185h-2.118a.185.185 0 00-.185.185v1.888c0 .102.082.185.185.185m0 2.716h2.118a.187.187 0 00.186-.186V6.29a.186.186 0 00-.186-.185h-2.118a.185.185 0 00-.185.185v1.887c0 .102.082.185.185.186m-2.93 0h2.12a.186.186 0 00.184-.186V6.29a.185.185 0 00-.185-.185H8.1a.185.185 0 00-.185.185v1.887c0 .102.083.185.185.186m-2.964 0h2.119a.186.186 0 00.185-.186V6.29a.186.186 0 00-.185-.185H5.136a.186.186 0 00-.186.185v1.887c0 .102.084.185.186.186m5.893 2.715h2.118a.186.186 0 00.186-.185V9.006a.186.186 0 00-.186-.186h-2.118a.185.185 0 00-.185.185v1.888c0 .102.082.185.185.185m-2.93 0h2.12a.185.185 0 00.184-.185V9.006a.185.185 0 00-.184-.186h-2.12a.185.185 0 00-.184.185v1.888c0 .102.083.185.185.185m-2.964 0h2.119a.185.185 0 00.185-.185V9.006a.185.185 0 00-.184-.186h-2.12a.186.186 0 00-.186.186v1.887c0 .102.084.185.186.185m-2.92 0h2.12a.185.185 0 00.184-.185V9.006a.185.185 0 00-.184-.186h-2.12a.185.185 0 00-.184.185v1.888c0 .102.082.185.185.185M23.763 9.89c-.065-.051-.672-.51-1.954-.51-.338.001-.676.03-1.01.087-.248-1.7-1.653-2.53-1.716-2.566l-.344-.199-.226.327c-.284.438-.49.922-.612 1.43-.23.97-.09 1.882.403 2.661-.595.332-1.55.413-1.744.42H.751a.751.751 0 00-.75.748 11.376 11.376 0 00.692 4.062c.545 1.428 1.355 2.48 2.41 3.124 1.18.723 3.1 1.137 5.275 1.137.983.003 1.963-.086 2.93-.266a12.248 12.248 0 003.823-1.389c.98-.567 1.86-1.288 2.61-2.136 1.252-1.418 1.998-2.997 2.553-4.4h.221c1.372 0 2.215-.549 2.68-1.009.309-.293.55-.65.707-1.046l.098-.288z"/></svg>',
+  kubernetes: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><polygon points="12 2 20.5 6.8 22.5 16.2 16 22 8 22 1.5 16.2 3.5 6.8 12 2"/><circle cx="12" cy="12" r="2.8"/><path d="M12 5v4.2M12 14.8V19M5.8 8.5l3.7 2.1M14.5 13.4l3.7 2.1M18.2 8.5l-3.7 2.1M9.5 13.4l-3.7 2.1"/></svg>',
+  git: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.546 10.93L13.067.452c-.604-.603-1.582-.603-2.188 0L8.708 2.627l2.76 2.76c.645-.215 1.379-.07 1.889.441.516.515.658 1.258.438 1.9l2.658 2.66c.645-.223 1.387-.078 1.9.435.721.72.721 1.884 0 2.604-.719.719-1.881.719-2.6 0-.539-.541-.674-1.337-.404-1.996L12.86 8.955v6.525c.176.086.342.203.488.348.713.721.713 1.883 0 2.6-.719.721-1.889.721-2.609 0-.719-.719-.719-1.879 0-2.598.182-.184.387-.323.605-.42V8.832c-.217-.096-.424-.237-.605-.418-.545-.545-.676-1.342-.396-2.009L7.636 3.698.452 10.876c-.603.605-.603 1.582 0 2.186l10.48 10.477c.604.603 1.582.603 2.186 0l10.428-10.428c.604-.604.604-1.579 0-2.181"/></svg>',
+};
+
+function renderTechIcons(techIcons) {
+  const grid = document.getElementById('tech-icons-grid');
+  if (!grid || !Array.isArray(techIcons)) return;
+
+  grid.innerHTML = '';
+  techIcons.forEach((item) => {
+    const tile = document.createElement('div');
+    tile.className = 'dev-icon-item';
+    tile.innerHTML = TECH_SVGS[item.key] || '';
+
+    const label = document.createElement('span');
+    label.className = 'dev-icon-label';
+    label.textContent = item.label;
+
+    tile.appendChild(label);
+    grid.appendChild(tile);
+  });
+}
+
+function renderCapabilityBullets(bullets) {
+  const list = document.getElementById('capability-bullets');
+  if (!list || !Array.isArray(bullets)) return;
+
+  list.innerHTML = '';
+  bullets.forEach((text) => {
+    const li = document.createElement('li');
+    const bolt = document.createElement('span');
+    bolt.className = 'capability-bolt';
+    bolt.setAttribute('aria-hidden', 'true');
+    bolt.textContent = '⚡';
+
+    const span = document.createElement('span');
+    span.textContent = text;
+    li.append(bolt, span);
+    list.appendChild(li);
+  });
+}
+
+function renderProficiency(proficiency) {
+  const wrap = document.getElementById('proficiency-bars');
+  if (!wrap || !Array.isArray(proficiency)) return;
+
+  wrap.innerHTML = '';
+  proficiency.forEach((item) => {
+    const row = document.createElement('div');
+    row.className = 'meter-row';
+
+    const head = document.createElement('div');
+    head.className = 'meter-head';
+    const title = document.createElement('span');
+    title.className = 'meter-title';
+    title.textContent = item.label;
+    const pct = document.createElement('span');
+    pct.className = 'meter-pct';
+    pct.textContent = `${item.percent}%`;
+    head.append(title, pct);
+
+    const meter = document.createElement('div');
+    meter.className = 'meter';
+    const fill = document.createElement('span');
+    fill.style.setProperty('--target-width', `${item.percent}%`);
+    meter.appendChild(fill);
+
+    row.append(head, meter);
+    wrap.appendChild(row);
+  });
+}
+
 function renderSkills(groups) {
   const grid = document.getElementById('skills-grid');
   grid.innerHTML = '';
@@ -308,28 +415,13 @@ function renderSkills(groups) {
   });
 }
 
-function renderBackgroundFrames(experience, education) {
-  const container = document.getElementById('background-frames');
-  if (!container) return;
+function renderExperienceFrames(experience) {
+  const container = document.getElementById('experience-frames');
+  if (!container || !Array.isArray(experience)) return;
   container.innerHTML = '';
 
-  const items = [
-    ...experience.map((item) => ({
-      title: item.title,
-      org: `${item.organization} · ${item.type}`,
-      period: item.period,
-      bullets: item.bullets,
-    })),
-    ...education.map((item) => ({
-      title: item.credential,
-      org: item.institution,
-      period: item.period,
-      bullets: [item.detail],
-    })),
-  ];
-
-  const total = String(items.length).padStart(2, '0');
-  items.forEach((entry, index) => {
+  const total = String(experience.length).padStart(2, '0');
+  experience.forEach((item, index) => {
     const frame = document.createElement('article');
     frame.className = 'frame-card';
 
@@ -342,19 +434,19 @@ function renderBackgroundFrames(experience, education) {
 
     const periodEl = document.createElement('span');
     periodEl.className = 'frame-period';
-    periodEl.textContent = entry.period;
+    periodEl.textContent = item.period;
     top.append(idEl, periodEl);
 
     const h3 = document.createElement('h3');
-    h3.textContent = entry.title;
+    h3.textContent = item.title;
 
     const org = document.createElement('div');
     org.className = 'frame-org';
-    org.textContent = entry.org;
+    org.textContent = `${item.organization} · ${item.type}`;
 
     const list = document.createElement('ul');
     list.className = 'editorial-list';
-    entry.bullets.forEach((text) => {
+    item.bullets.forEach((text) => {
       const li = document.createElement('li');
       li.textContent = text;
       list.appendChild(li);
@@ -363,6 +455,105 @@ function renderBackgroundFrames(experience, education) {
     frame.append(top, h3, org, list);
     container.appendChild(frame);
   });
+}
+
+function renderEducation(education) {
+  const container = document.getElementById('education-list');
+  if (!container || !Array.isArray(education)) return;
+  container.innerHTML = '';
+
+  education.forEach((item) => {
+    const wrapper = document.createElement('article');
+    wrapper.className = 'edu-item';
+
+    const card = document.createElement('div');
+    card.className = 'edu-card';
+
+    const emblem = document.createElement('div');
+    emblem.className = 'edu-emblem';
+    emblem.setAttribute('aria-hidden', 'true');
+    emblem.textContent = item.monogram || 'EDU';
+
+    const body = document.createElement('div');
+    body.className = 'edu-body';
+
+    const header = document.createElement('div');
+    header.className = 'edu-header';
+
+    const school = document.createElement('h3');
+    school.className = 'edu-school';
+    school.textContent = item.institution;
+
+    const period = document.createElement('span');
+    period.className = 'frame-period';
+    period.textContent = item.period;
+    header.append(school, period);
+
+    const degree = document.createElement('div');
+    degree.className = 'edu-degree';
+    degree.textContent = item.credential;
+
+    const submeta = document.createElement('div');
+    submeta.className = 'edu-submeta';
+    if (item.campus) {
+      const campusSpan = document.createElement('span');
+      campusSpan.textContent = item.campus;
+      submeta.appendChild(campusSpan);
+    }
+    if (item.detail) {
+      const detailSpan = document.createElement('span');
+      detailSpan.className = 'edu-badge';
+      detailSpan.textContent = item.detail;
+      submeta.appendChild(detailSpan);
+    }
+
+    body.append(header, degree, submeta);
+
+    if (Array.isArray(item.bullets) && item.bullets.length > 0) {
+      const list = document.createElement('ul');
+      list.className = 'editorial-list';
+      list.style.marginBottom = '0';
+      item.bullets.forEach((b) => {
+        const li = document.createElement('li');
+        li.textContent = b;
+        list.appendChild(li);
+      });
+      body.appendChild(list);
+    }
+
+    card.append(emblem, body);
+
+    const border = document.createElement('div');
+    border.className = 'edu-border';
+    border.setAttribute('aria-hidden', 'true');
+
+    wrapper.append(card, border);
+    container.appendChild(wrapper);
+  });
+}
+
+function setupScrollReveal() {
+  const revealEls = Array.from(document.querySelectorAll('.reveal'));
+  if (revealEls.length === 0) return;
+
+  if (!('IntersectionObserver' in window)) {
+    revealEls.forEach((el) => el.classList.add('is-visible'));
+    return;
+  }
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }
+  );
+
+  revealEls.forEach((el) => observer.observe(el));
 }
 
 function setupNavigation() {
@@ -464,204 +655,9 @@ function startLiveClock() {
   setInterval(update, 30000);
 }
 
-function setupCustomCursor() {
-  const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
-  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (!finePointer || reducedMotion) return;
-
-  const canvas = document.createElement('canvas');
-  canvas.className = 'sv-cursor-canvas';
-  canvas.setAttribute('aria-hidden', 'true');
-
-  const halo = document.createElement('div');
-  halo.className = 'sv-cursor-halo';
-  halo.setAttribute('aria-hidden', 'true');
-
-  const dot = document.createElement('div');
-  dot.className = 'sv-cursor-dot';
-  dot.setAttribute('aria-hidden', 'true');
-
-  const label = document.createElement('span');
-  label.className = 'sv-cursor-label';
-  label.textContent = 'VIEW ↗';
-  dot.appendChild(label);
-
-  document.body.append(canvas, halo, dot);
-  document.documentElement.classList.add('sv-cursor-on');
-
-  const ctx = canvas.getContext('2d');
-  let dpr = Math.min(window.devicePixelRatio || 1, 2);
-
-  function resizeCanvas() {
-    dpr = Math.min(window.devicePixelRatio || 1, 2);
-    canvas.width = Math.floor(window.innerWidth * dpr);
-    canvas.height = Math.floor(window.innerHeight * dpr);
-  }
-  resizeCanvas();
-  window.addEventListener('resize', resizeCanvas, { passive: true });
-
-  let targetX = -100;
-  let targetY = -100;
-  let dotX = -100;
-  let dotY = -100;
-  let haloX = -100;
-  let haloY = -100;
-  let lastSpawnX = -100;
-  let lastSpawnY = -100;
-  let isVisible = false;
-  let isDown = false;
-  let rafId = null;
-
-  const particles = [];
-  const MAX_PARTICLES = 55;
-
-  function spawnParticles(x, y, overDisplay) {
-    const count = overDisplay ? 3 : 1;
-    for (let i = 0; i < count; i += 1) {
-      if (particles.length >= MAX_PARTICLES) particles.shift();
-      const angle = Math.random() * Math.PI * 2;
-      const speed = (overDisplay ? 0.9 : 0.45) + Math.random() * 1.1;
-      particles.push({
-        x: x + (Math.random() - 0.5) * (overDisplay ? 14 : 6),
-        y: y + (Math.random() - 0.5) * (overDisplay ? 14 : 6),
-        vx: Math.cos(angle) * speed,
-        vy: Math.sin(angle) * speed - 0.15,
-        size: (overDisplay ? 2.1 : 1.4) + Math.random() * 2.2,
-        life: 1,
-        decay: 0.025 + Math.random() * 0.025,
-      });
-    }
-  }
-
-  function updateCursorState(target) {
-    if (!target || !(target instanceof Element)) {
-      document.body.classList.remove('sv-cursor-hover', 'sv-cursor-view');
-      return;
-    }
-
-    const interactive = target.closest('a, button, [role="button"], .module-tab');
-    const viewCard = target.closest('.project-card, .phone-frame');
-
-    if (viewCard && !interactive) {
-      document.body.classList.add('sv-cursor-view');
-      document.body.classList.remove('sv-cursor-hover');
-    } else if (interactive) {
-      document.body.classList.add('sv-cursor-hover');
-      document.body.classList.remove('sv-cursor-view');
-    } else {
-      document.body.classList.remove('sv-cursor-hover', 'sv-cursor-view');
-    }
-  }
-
-  function tick() {
-    dotX += (targetX - dotX) * 0.42;
-    dotY += (targetY - dotY) * 0.42;
-    haloX += (targetX - haloX) * 0.16;
-    haloY += (targetY - haloY) * 0.16;
-
-    const scale = isDown ? 0.84 : 1;
-    dot.style.transform = `translate3d(${dotX.toFixed(1)}px, ${dotY.toFixed(1)}px, 0) scale(${scale})`;
-    halo.style.transform = `translate3d(${haloX.toFixed(1)}px, ${haloY.toFixed(1)}px, 0) scale(${isDown ? 0.9 : 1})`;
-
-    if (ctx) {
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
-
-      for (let i = particles.length - 1; i >= 0; i -= 1) {
-        const p = particles[i];
-        p.x += p.vx;
-        p.y += p.vy;
-        p.life -= p.decay;
-        if (p.life <= 0) {
-          particles.splice(i, 1);
-          continue;
-        }
-        ctx.fillStyle = `rgba(224, 64, 47, ${(p.life * 0.65).toFixed(3)})`;
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, p.size * p.life, 0, Math.PI * 2);
-        ctx.fill();
-      }
-    }
-
-    const settled =
-      Math.abs(targetX - haloX) < 0.25 &&
-      Math.abs(targetY - haloY) < 0.25 &&
-      particles.length === 0;
-
-    if (!settled) {
-      rafId = window.requestAnimationFrame(tick);
-    } else {
-      rafId = null;
-    }
-  }
-
-  function ensureLoop() {
-    if (rafId === null) {
-      rafId = window.requestAnimationFrame(tick);
-    }
-  }
-
-  document.addEventListener(
-    'pointermove',
-    (event) => {
-      if (event.pointerType === 'touch') return;
-      targetX = event.clientX;
-      targetY = event.clientY;
-
-      if (!isVisible) {
-        dotX = targetX;
-        dotY = targetY;
-        haloX = targetX;
-        haloY = targetY;
-        isVisible = true;
-        document.body.classList.add('sv-cursor-active');
-      }
-
-      const dist = Math.hypot(targetX - lastSpawnX, targetY - lastSpawnY);
-      if (dist >= 10) {
-        lastSpawnX = targetX;
-        lastSpawnY = targetY;
-        const overDisplay = Boolean(
-          event.target instanceof Element &&
-            event.target.closest('.hero-display, .section-title, .contact-display, .marquee-band')
-        );
-        spawnParticles(targetX, targetY, overDisplay);
-      }
-
-      updateCursorState(event.target);
-      ensureLoop();
-    },
-    { passive: true }
-  );
-
-  document.addEventListener(
-    'pointerdown',
-    (event) => {
-      if (event.pointerType === 'touch') return;
-      isDown = true;
-      ensureLoop();
-    },
-    { passive: true }
-  );
-
-  document.addEventListener(
-    'pointerup',
-    () => {
-      isDown = false;
-      ensureLoop();
-    },
-    { passive: true }
-  );
-
-  document.addEventListener('mouseleave', () => {
-    isVisible = false;
-    document.body.classList.remove('sv-cursor-active', 'sv-cursor-hover', 'sv-cursor-view');
-  });
-}
-
 async function init() {
   setupNavigation();
-  setupCustomCursor();
+  setupScrollReveal();
   startLiveClock();
 
   let contactEmail = 'naseemsabah808@gmail.com';
@@ -675,8 +671,12 @@ async function init() {
     renderHighlights(data.highlights);
     renderFeaturedProject(data.featuredProject);
     renderProjects(data.projects);
+    renderTechIcons(data.techIcons);
+    renderCapabilityBullets(data.capabilityHighlights);
+    renderProficiency(data.proficiency);
     renderSkills(data.skills);
-    renderBackgroundFrames(data.experience, data.education);
+    renderExperienceFrames(data.experience);
+    renderEducation(data.education);
   } catch (error) {
     console.error('Failed to hydrate portfolio data:', error);
   }

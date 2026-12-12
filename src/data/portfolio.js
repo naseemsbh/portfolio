@@ -5,41 +5,41 @@ const portfolioData = {
     name: 'Naseem Sabah A P',
     role: 'Application Developer',
     tagline:
-      'B.Tech Information Technology (2026) graduate building cross-platform mobile applications and full-stack web platforms with Flutter, Firebase, Node.js, Python Flask, and PostgreSQL.',
+      'Crafting cross-platform mobile applications and full-stack web platforms engineered for speed, security, and everyday clarity.',
     location: 'Palakkad, Kerala, India',
     email: 'naseemsabah808@gmail.com',
     github: 'https://github.com/naseemsbh',
     linkedin: 'https://linkedin.com/in/naseem-sabah-ap',
     liveUrl: 'https://naseem-portfolio.onrender.com/',
     resumeUrl: '/Naseem_DevOps.pdf',
-    availability: 'Open to Application Developer & Software Engineer roles',
+    availability: 'Mobile & Full-Stack Application Development',
   },
 
   summary:
-    'Focused on clean modular architecture, responsive user interfaces, secure authentication flows, and reliable backend APIs backed by hands-on experience in Git workflows, Docker, and cloud fundamentals.',
+    'Built with Flutter, Kotlin, Firebase, Node.js, Python Flask, and PostgreSQL—delivering clean modular architectures, responsive interfaces, and production-ready deployments.',
 
   highlights: [
-    { value: '4', label: 'Featured Projects', detail: 'Mobile, Full-Stack Web & Systems' },
+    { value: '4', label: 'Delivered Projects', detail: 'Mobile, Full-Stack Web & Systems' },
     { value: '6', label: 'App Feature Modules', detail: 'Expense Tracker Pro Clean Architecture' },
-    { value: 'Full-Stack', label: 'Core Engineering', detail: 'Flutter, Node.js, Flask & Firebase' },
-    { value: '2026', label: 'B.Tech IT · CUSAT', detail: 'Software Intern & Builder' },
+    { value: 'Flutter', label: '& Kotlin Mobile', detail: 'Cross-Platform & Android Engineering' },
+    { value: 'Full-Stack', label: 'Backend & Cloud', detail: 'Firebase, Node.js, Flask & PostgreSQL' },
   ],
 
   focusAreas: [
     {
-      title: 'Cross-Platform Mobile Apps',
-      stack: 'Flutter · Dart · Material 3',
-      detail: 'Modular multi-screen apps with responsive dark UIs, local persistence, and native device integrations.',
+      title: 'Cross-Platform & Android Apps',
+      stack: 'Flutter · Kotlin · Dart · Material 3',
+      detail: 'Modular multi-screen mobile apps with responsive dark/light UIs, MPIN security, and native integrations.',
     },
     {
       title: 'Backend & Cloud Data',
       stack: 'Firebase · Node.js · Flask · PostgreSQL',
-      detail: 'REST APIs, real-time Firestore collections, authentication gates, and persistent relational storage.',
+      detail: 'REST APIs, real-time Firestore synchronization, authentication flows, and persistent relational databases.',
     },
     {
-      title: 'Clean Delivery & Deployment',
+      title: 'Reliable Delivery & Hosting',
       stack: 'Git · Docker · Nginx · Render',
-      detail: 'Structured repositories, automated checks, and containerized hosting for reliable production releases.',
+      detail: 'Clean codebases, automated testing, and containerized deployments built for production stability.',
     },
   ],
 
@@ -50,6 +50,7 @@ const portfolioData = {
     repoUrl: 'https://github.com/naseemsbh/expense-tracker',
     stack: [
       'Flutter',
+      'Kotlin',
       'Dart (>=3.0)',
       'Firebase Auth',
       'Cloud Firestore',
@@ -57,12 +58,12 @@ const portfolioData = {
       'Material 3',
     ],
     overview:
-      'A personal finance management mobile application built with Flutter and Firebase. Designed with a modular feature-first architecture supporting multiple bank accounts, MPIN-verified money transfers, contact-based payments, and goal-oriented Savings Pots.',
+      'A personal finance management mobile application built with Flutter, Kotlin (Android host), and Firebase. Designed with a modular feature-first architecture supporting multiple bank accounts, MPIN-verified money transfers, contact-based payments, and goal-oriented Savings Pots.',
     highlights: [
-      'Firebase Authentication paired with local phone persistence (SharedPreferences) and MPIN verification gates.',
-      'Real-time Cloud Firestore synchronization for user profiles, linked bank accounts, transactions, and savings pots.',
+      'Firebase Authentication paired with local phone persistence (SharedPreferences) and 4-digit MPIN security gates.',
+      'Real-time Cloud Firestore synchronization for user profiles, linked bank accounts, cash wallets, transactions, and savings pots.',
       'Complete money movement workflows: Expense & Income logging, Pay Anyone with device contacts, and Self-Transfers.',
-      'Dark-themed Material 3 UI (#000000 canvas with #FFD700 gold accents), native splash video, and adaptive launcher icons.',
+      'Material 3 UI (#000000 canvas with gold accents), native Android Kotlin entry (MainActivity.kt), splash animation, and adaptive icons.',
     ],
     screenshots: [
       {
@@ -246,10 +247,37 @@ const portfolioData = {
     },
   ],
 
+  techIcons: [
+    { key: 'flutter', label: 'Flutter' },
+    { key: 'kotlin', label: 'Kotlin' },
+    { key: 'dart', label: 'Dart' },
+    { key: 'firebase', label: 'Firebase' },
+    { key: 'nodejs', label: 'Node.js' },
+    { key: 'python', label: 'Python' },
+    { key: 'flask', label: 'Flask' },
+    { key: 'postgres', label: 'PostgreSQL' },
+    { key: 'javascript', label: 'JavaScript' },
+    { key: 'docker', label: 'Docker' },
+    { key: 'kubernetes', label: 'Kubernetes' },
+    { key: 'git', label: 'Git' },
+  ],
+
+  capabilityHighlights: [
+    'Build responsive, dark-mode-first cross-platform mobile apps with Flutter, Kotlin, and Material 3.',
+    'Architect secure authentication flows (MPIN, Firebase Auth) and real-time Cloud Firestore or PostgreSQL backends.',
+    'Ship tested REST APIs and full-stack web apps with Node.js, Python Flask, Nginx, and Docker.',
+  ],
+
+  proficiency: [
+    { label: 'Android App Development · Flutter, Kotlin & Dart', percent: 90 },
+    { label: 'Backend & Data · Node.js, Flask, Firebase & PostgreSQL', percent: 85 },
+    { label: 'Deployment & Systems · Docker, Nginx & Linux', percent: 80 },
+  ],
+
   skills: [
     {
       group: 'Mobile & Frontend',
-      items: ['Flutter', 'Dart', 'JavaScript', 'HTML5', 'CSS3', 'Material 3 UI'],
+      items: ['Flutter', 'Kotlin', 'Dart', 'JavaScript', 'HTML5', 'CSS3', 'Material 3 UI'],
     },
     {
       group: 'Backend & APIs',
@@ -298,16 +326,27 @@ const portfolioData = {
 
   education: [
     {
+      monogram: 'CUSAT',
       credential: 'B.Tech in Information Technology',
-      institution: 'CUSAT – Cochin University College of Engineering Kuttanad',
+      institution: 'Cochin University of Science and Technology (CUSAT)',
+      campus: 'Cochin University College of Engineering Kuttanad',
       period: '2022 – 2026',
       detail: 'CGPA: 7.0 / 10',
+      bullets: [
+        'Core coursework in Data Structures, Software Engineering, Database Management Systems, Computer Networks, and Web Technologies.',
+        'Built Expense Tracker Pro (Flutter, Kotlin & Firebase) and containerized full-stack applications during degree.',
+      ],
     },
     {
-      credential: 'Cisco Networking Academy – Completed Courses',
+      monogram: 'CISCO',
+      credential: 'Networking & Cybersecurity Foundations',
       institution: 'Cisco Networking Academy',
+      campus: 'Completed Certifications',
       period: 'June 2026',
-      detail: 'Getting Started with Cisco Packet Tracer; Introduction to IoT and Digital Transformation; Introduction to Cybersecurity',
+      detail: '3 Completed Courses',
+      bullets: [
+        'Getting Started with Cisco Packet Tracer · Introduction to IoT and Digital Transformation · Introduction to Cybersecurity.',
+      ],
     },
   ],
 };
