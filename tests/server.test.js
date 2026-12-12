@@ -71,9 +71,18 @@ describe('Portfolio Application Delivery Server', () => {
       'https://github.com/naseemsbh/expense-tracker'
     );
     assert.equal(data.featuredProject.architecture.modules.length, 6);
+    assert.equal(data.featuredProject.screenshots.length, 8);
     assert.ok(Array.isArray(data.highlights) && data.highlights.length === 4);
     assert.ok(Array.isArray(data.focusAreas) && data.focusAreas.length === 3);
     assert.ok(Array.isArray(data.projects) && data.projects.length >= 3);
+  });
+
+  it('serves Expense Tracker screenshots as PNGs', async () => {
+    const res = await fetch(`${baseUrl}/screenshots/02-home.png`);
+    const buffer = Buffer.from(await res.arrayBuffer());
+    assert.equal(res.status, 200);
+    assert.equal(res.headers.get('content-type'), 'image/png');
+    assert.equal(buffer.subarray(1, 4).toString('utf8'), 'PNG');
   });
 
   it('serves the SVG favicon on /favicon.svg', async () => {

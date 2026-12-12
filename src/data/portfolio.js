@@ -64,6 +64,56 @@ const portfolioData = {
       'Complete money movement workflows: Expense & Income logging, Pay Anyone with device contacts, and Self-Transfers.',
       'Dark-themed Material 3 UI (#000000 canvas with #FFD700 gold accents), native splash video, and adaptive launcher icons.',
     ],
+    screenshots: [
+      {
+        src: '/screenshots/01-welcome.png',
+        label: 'Welcome',
+        title: 'Trackor — Welcome & Onboarding',
+        caption: 'Gold-accented dark splash & entry screen with Get Started and Login actions.',
+      },
+      {
+        src: '/screenshots/02-home.png',
+        label: 'Dashboard',
+        title: 'Home Dashboard & Balance Overview',
+        caption: 'Privacy-masked total balance, quick actions (Add, Expense, Pots, Analysis), and recent ledger.',
+      },
+      {
+        src: '/screenshots/03-add-bank.png',
+        label: 'Bank Setup',
+        title: 'Link Bank Account & Card Preview',
+        caption: 'Custom bank card styling, last-4 digits, and opening balance setup synced to Firestore.',
+      },
+      {
+        src: '/screenshots/04-mpin-lock.png',
+        label: 'MPIN Gate',
+        title: 'MPIN Verification Security Screen',
+        caption: '4-digit MPIN lock protecting payment settings and money movement workflows.',
+      },
+      {
+        src: '/screenshots/05-transactions.png',
+        label: 'Ledger',
+        title: 'All Transactions & Cashflow Filters',
+        caption: 'Per-account transaction filters, monthly cashflow overview, and categorized history.',
+      },
+      {
+        src: '/screenshots/06-payments.png',
+        label: 'Payments',
+        title: 'Payments & Transfers Hub',
+        caption: 'Pay to Contacts, Add Expense, Self Transfer, Savings Pots, Split Collections, and Auto Pay.',
+      },
+      {
+        src: '/screenshots/07-pots-categories.png',
+        label: 'Pot Goals',
+        title: 'Savings Pots — Category Picker',
+        caption: 'Themed goal categories including Custom, Holiday, Emergency, Gift, Education, and Gadget.',
+      },
+      {
+        src: '/screenshots/08-savings-pot.png',
+        label: 'Pot Detail',
+        title: 'Active Savings Pot Management',
+        caption: 'Deposit, withdraw, inspect pot history, set a goal target, or safely close the pot.',
+      },
+    ],
     architecture: {
       pattern: 'Feature-First Clean Modular Architecture (lib/features/)',
       modules: [
