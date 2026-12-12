@@ -14,7 +14,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Antonio:wght@500;600;700&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/styles.css?v=3.6.0" />
+  <link rel="stylesheet" href="/styles.css?v=3.7.0" />
 </head>
 <body>
   <header class="site-header">
@@ -172,7 +172,7 @@
               </div>
             </div>
 
-            <div id="phone-trigger" class="phone-frame" role="button" tabindex="0" title="Click screenshot to expand" aria-label="Click screenshot to expand">
+            <div class="phone-frame">
               <div class="phone-screen-wrap">
                 <img id="showcase-img" class="phone-screen-img" src="/screenshots/02-home.png" alt="Expense Tracker Pro Home Dashboard screenshot" loading="eager" />
               </div>
@@ -183,13 +183,6 @@
               <p id="showcase-caption">Privacy-masked total balance, quick actions (Add, Expense, Pots, Analysis), and recent ledger.</p>
             </div>
           </aside>
-        </div>
-
-        <div class="showcase-filmstrip-wrap">
-          <div class="filmstrip-head">
-            <span class="mono-label">App Interface Gallery · Select Any Screen or Click Preview to Enlarge</span>
-          </div>
-          <div id="showcase-thumbs" class="showcase-filmstrip" role="tablist" aria-label="App screen selector"></div>
         </div>
       </article>
 
@@ -377,26 +370,6 @@
     </div>
   </footer>
 
-  <!-- Full-Screen Lightbox for App Screenshots -->
-  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-labelledby="lightbox-title" hidden>
-    <div class="lightbox-backdrop" data-close-lightbox></div>
-    <div class="lightbox-dialog">
-      <div class="lightbox-top">
-        <span id="lightbox-counter" class="mono-label">Screen 02 / 08</span>
-        <button id="lightbox-close" class="btn btn-sm btn-outline" type="button">Close · Esc</button>
-      </div>
-      <div class="lightbox-stage">
-        <button id="lightbox-prev" class="icon-btn lightbox-arrow" type="button" aria-label="Previous screenshot">←</button>
-        <img id="lightbox-img" class="lightbox-img" src="" alt="" />
-        <button id="lightbox-next" class="icon-btn lightbox-arrow" type="button" aria-label="Next screenshot">→</button>
-      </div>
-      <div class="lightbox-caption">
-        <strong id="lightbox-title"></strong>
-        <p id="lightbox-desc"></p>
-      </div>
-    </div>
-  </div>
-
-  <script src="/app.js?v=3.6.0" defer></script>
+  <script src="/app.js?v=3.7.0" defer></script>
 </body>
 </html>

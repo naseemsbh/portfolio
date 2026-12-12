@@ -137,21 +137,10 @@ function setupScreenshotShowcase(screenshots) {
   const counterEl = document.getElementById('showcase-counter');
   const titleEl = document.getElementById('showcase-title');
   const captionEl = document.getElementById('showcase-caption');
-  const thumbsEl = document.getElementById('showcase-thumbs');
   const prevBtn = document.getElementById('showcase-prev');
   const nextBtn = document.getElementById('showcase-next');
-  const phoneTrigger = document.getElementById('phone-trigger');
 
-  const lightbox = document.getElementById('lightbox');
-  const lbImg = document.getElementById('lightbox-img');
-  const lbCounter = document.getElementById('lightbox-counter');
-  const lbTitle = document.getElementById('lightbox-title');
-  const lbDesc = document.getElementById('lightbox-desc');
-  const lbClose = document.getElementById('lightbox-close');
-  const lbPrev = document.getElementById('lightbox-prev');
-  const lbNext = document.getElementById('lightbox-next');
-
-  if (!imgEl || !thumbsEl) return;
+  if (!imgEl) return;
 
   let activeIndex = screenshots.length > 1 ? 1 : 0;
   const total = String(screenshots.length).padStart(2, '0');
@@ -171,95 +160,10 @@ function setupScreenshotShowcase(screenshots) {
     if (counterEl) counterEl.textContent = `Screen ${numStr} / ${total}`;
     if (titleEl) titleEl.textContent = item.title;
     if (captionEl) captionEl.textContent = item.caption;
-
-    Array.from(thumbsEl.children).forEach((btn, idx) => {
-      btn.classList.toggle('active', idx === activeIndex);
-      btn.setAttribute('aria-selected', idx === activeIndex ? 'true' : 'false');
-    });
-
-    if (lightbox && !lightbox.hidden) {
-      lbImg.src = item.src;
-      lbImg.alt = item.title;
-      lbCounter.textContent = `Screen ${numStr} / ${total}`;
-      lbTitle.textContent = item.title;
-      lbDesc.textContent = item.caption;
-    }
   }
-
-  function openLightbox() {
-    if (!lightbox) return;
-    lightbox.hidden = false;
-    document.body.style.overflow = 'hidden';
-    updateView(activeIndex);
-    if (lbClose) lbClose.focus();
-  }
-
-  function closeLightbox() {
-    if (!lightbox || lightbox.hidden) return;
-    lightbox.hidden = true;
-    document.body.style.overflow = '';
-  }
-
-  thumbsEl.innerHTML = '';
-  screenshots.forEach((item, index) => {
-    const card = document.createElement('button');
-    card.type = 'button';
-    card.role = 'tab';
-    card.className = 'thumb-card';
-    card.setAttribute('aria-label', `View ${item.title}`);
-
-    const imgWrap = document.createElement('div');
-    imgWrap.className = 'thumb-img-wrap';
-    const thumbImg = document.createElement('img');
-    thumbImg.src = item.src;
-    thumbImg.alt = item.label;
-    thumbImg.loading = 'lazy';
-    imgWrap.appendChild(thumbImg);
-
-    const meta = document.createElement('div');
-    meta.className = 'thumb-meta';
-    const num = document.createElement('span');
-    num.className = 'thumb-num';
-    num.textContent = String(index + 1).padStart(2, '0');
-    const lbl = document.createElement('span');
-    lbl.className = 'thumb-label';
-    lbl.textContent = item.label;
-    meta.append(num, lbl);
-
-    card.append(imgWrap, meta);
-    card.addEventListener('click', () => updateView(index));
-    thumbsEl.appendChild(card);
-  });
 
   if (prevBtn) prevBtn.addEventListener('click', () => updateView(activeIndex - 1));
   if (nextBtn) nextBtn.addEventListener('click', () => updateView(activeIndex + 1));
-  if (phoneTrigger) {
-    phoneTrigger.addEventListener('click', openLightbox);
-    phoneTrigger.addEventListener('keydown', (event) => {
-      if (event.key === 'Enter' || event.key === ' ') {
-        event.preventDefault();
-        openLightbox();
-      }
-    });
-  }
-
-  if (lbImg) lbImg.addEventListener('click', closeLightbox);
-  if (lbClose) lbClose.addEventListener('click', closeLightbox);
-  if (lbPrev) lbPrev.addEventListener('click', () => updateView(activeIndex - 1));
-  if (lbNext) lbNext.addEventListener('click', () => updateView(activeIndex + 1));
-
-  if (lightbox) {
-    lightbox.querySelectorAll('[data-close-lightbox]').forEach((el) => {
-      el.addEventListener('click', closeLightbox);
-    });
-  }
-
-  document.addEventListener('keydown', (event) => {
-    if (!lightbox || lightbox.hidden) return;
-    if (event.key === 'Escape') closeLightbox();
-    if (event.key === 'ArrowLeft') updateView(activeIndex - 1);
-    if (event.key === 'ArrowRight') updateView(activeIndex + 1);
-  });
 
   updateView(activeIndex);
 }
